@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoupCulture — Authentic Nigerian Soups Delivered, Unilag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =============================================
+   RESET & VARIABLES
+   ============================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --orange:      #F05A1A;
+  --orange-dark: #C93D0A;
+  --orange-lite: #FF8B55;
+  --orange-pale: #FFF1EB;
+  --dark:        #1A1008;
+  --dark2:       #231409;
+  --white:       #FFFFFF;
+  --off:         #FAFAF8;
+  --muted:       #7A6860;
+  --border:      #EAE0D8;
+  --pad:         clamp(3.5rem, 7vw, 6rem);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--white);
+  color: var(--dark);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: 'Fraunces', serif;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* =============================================
+   SCROLL REVEAL
+   ============================================= */
+.rv { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+.rv.show { opacity: 1; transform: translateY(0); }
+.rv.d1 { transition-delay: .08s; }
+.rv.d2 { transition-delay: .16s; }
+.rv.d3 { transition-delay: .24s; }
+.rv.d4 { transition-delay: .32s; }
+.rv.d5 { transition-delay: .40s; }
+.rv.d6 { transition-delay: .48s; }
+
+/* =============================================
+   NAV
+   ============================================= */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 500;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  height: 66px;
+  padding: 0 clamp(1.25rem, 5vw, 5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: box-shadow .3s;
+}
+nav.scrolled { box-shadow: 0 2px 20px rgba(26,16,8,.07); }
+
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  text-decoration: none;
+  letter-spacing: -0.03em;
+}
+.logo .o { color: var(--orange); }
+.logo .d { color: var(--dark); }
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 500;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--orange); }
+
+.nav-btn {
+  background: var(--orange);
+  color: var(--white);
+  padding: .5rem 1.35rem;
+  border-radius: 100px;
+  font-size: .875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .2s;
+  white-space: nowrap;
+}
+.nav-btn:hover { background: var(--orange-dark); }
+
+/* =============================================
+   HERO
+   ============================================= */
+.hero {
+  min-height: 100vh;
+  padding-top: 66px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.hero-left {
+  background: var(--dark2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(3rem, 7vw, 6rem) clamp(2rem, 5vw, 5rem);
+  position: relative;
+  overflow: hidden;
+}
+.hero-left::before {
+  content: '';
+  position: absolute;
+  width: 380px; height: 380px;
+  background: radial-gradient(circle, rgba(240,90,26,.2) 0%, transparent 70%);
+  top: -80px; left: -80px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  background: rgba(240,90,26,.15);
+  color: var(--orange-lite);
+  border: 1px solid rgba(240,90,26,.25);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: .38rem 1rem;
+  border-radius: 100px;
+  width: fit-content;
+  margin-bottom: 1.5rem;
+  animation: fadeUp .55s ease .05s both;
+}
+.bdot {
+  width: 6px; height: 6px;
+  background: var(--orange-lite);
+  border-radius: 50%;
+  animation: blink 2s ease-in-out infinite;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 4.8vw, 4.8rem);
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 1.25rem;
+  animation: fadeUp .55s ease .15s both;
+}
+.hero h1 em { font-style: italic; color: var(--orange); }
+
+.hero-sub {
+  font-size: .975rem;
+  color: rgba(255,255,255,.58);
+  max-width: 400px;
+  margin-bottom: 2rem;
+  font-weight: 300;
+  line-height: 1.85;
+  animation: fadeUp .55s ease .25s both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: .875rem;
+  flex-wrap: wrap;
+  animation: fadeUp .55s ease .35s both;
+}
+
+.btn-pr {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: var(--orange); color: var(--white);
+  padding: .8rem 1.9rem;
+  border-radius: 100px;
+  font-size: .9rem; font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--orange);
+  transition: all .2s;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+}
+.btn-pr:hover { background: var(--orange-dark); border-color: var(--orange-dark); transform: translateY(-1px); }
+
+.btn-ol {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: transparent; color: rgba(255,255,255,.7);
+  padding: .8rem 1.9rem;
+  border-radius: 100px;
+  font-size: .9rem; font-weight: 500;
+  text-decoration: none;
+  border: 2px solid rgba(255,255,255,.2);
+  transition: all .2s;
+}
+.btn-ol:hover { border-color: rgba(255,255,255,.5); color: var(--white); }
+
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,.1);
+  animation: fadeUp .55s ease .45s both;
+}
+.stat strong {
+  display: block;
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem; font-weight: 700;
+  color: var(--orange);
+}
+.stat span { font-size: .75rem; color: rgba(255,255,255,.4); font-weight: 400; }
+
+/* hero right */
+.hero-right {
+  background: var(--orange);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  min-height: 500px;
+}
+.hero-bg-emoji {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16rem; opacity: .06; pointer-events: none;
+  animation: slowspin 50s linear infinite;
+}
+.hero-card {
+  position: relative; z-index: 2;
+  background: rgba(255,255,255,.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 20px;
+  padding: 1.6rem 1.9rem;
+  color: var(--white);
+  margin: 2.5rem;
+  width: calc(100% - 5rem);
+  animation: fadeUp .65s ease .4s both;
+}
+.hc-row { display: flex; align-items: center; gap: .65rem; margin-bottom: .75rem; font-size: .83rem; opacity: .85; }
+.hc-stars { color: #FFD66B; letter-spacing: 1px; }
+.hc-lbl { font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; opacity: .6; margin-bottom: .4rem; font-weight: 600; }
+.hc-name { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: .4rem; }
+.hc-desc { font-size: .82rem; opacity: .72; margin-bottom: .9rem; line-height: 1.6; }
+.hc-tags { display: flex; gap: .4rem; flex-wrap: wrap; }
+.hc-tag {
+  background: rgba(255,255,255,.16);
+  border: 1px solid rgba(255,255,255,.22);
+  padding: .22rem .7rem;
+  border-radius: 100px;
+  font-size: .72rem; font-weight: 500;
+}
+
+/* =============================================
+   SECTION COMMONS
+   ============================================= */
+section { padding: var(--pad) clamp(1.25rem, 6vw, 5.5rem); }
+
+.lbl {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--orange);
+  font-weight: 700;
+  margin-bottom: .55rem;
+}
+.sec-h {
+  font-size: clamp(1.85rem, 3vw, 2.75rem);
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: .85rem;
+}
+.sec-p {
+  color: var(--muted);
+  font-size: .93rem;
+  max-width: 540px;
+  font-weight: 300;
+  line-height: 1.85;
+}
+
+/* =============================================
+   HOW IT WORKS
+   ============================================= */
+.how { background: var(--off); }
+
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+
+.how-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.9rem 1.7rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color .2s, transform .25s, box-shadow .25s;
+}
+.how-card:hover {
+  border-color: rgba(240,90,26,.35);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(240,90,26,.07);
+}
+.how-n {
+  position: absolute; top: 1.25rem; right: 1.4rem;
+  font-family: 'Fraunces', serif;
+  font-size: 3.5rem; font-weight: 900;
+  color: rgba(240,90,26,.07); line-height: 1;
+}
+.how-icon {
+  width: 44px; height: 44px;
+  background: var(--orange-pale);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; margin-bottom: .9rem;
+}
+.how-card h3 { font-size: 1rem; margin-bottom: .35rem; }
+.how-card p  { font-size: .82rem; color: var(--muted); line-height: 1.75; font-weight: 300; }
+.how-pill {
+  display: inline-block;
+  margin-top: .85rem;
+  background: var(--orange-pale);
+  color: var(--orange-dark);
+  font-size: .7rem; font-weight: 600;
+  padding: .26rem .8rem;
+  border-radius: 100px;
+  border: 1px solid rgba(240,90,26,.15);
+}
+
+/* =============================================
+   SCHEDULE
+   ============================================= */
+.schedule { background: var(--dark2); }
+.schedule .lbl   { color: var(--orange-lite); }
+.schedule .sec-h { color: var(--white); }
+.schedule .sec-p { color: rgba(255,255,255,.48); }
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: .75rem;
+  margin-top: 3rem;
+}
+
+.day {
+  border-radius: 14px;
+  padding: 1.35rem .7rem;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.08);
+}
+.day-n  { font-size: .62rem; text-transform: uppercase; letter-spacing: .12em; opacity: .45; margin-bottom: .45rem; font-weight: 600; color: var(--white); }
+.day-ic { font-size: 1.35rem; margin-bottom: .4rem; }
+.day-tx { font-size: .68rem; line-height: 1.45; font-weight: 500; opacity: .6; color: var(--white); }
+
+.day.open    { background: rgba(240,90,26,.18); border-color: rgba(240,90,26,.35); }
+.day.open .day-tx { color: var(--orange-lite); opacity: 1; }
+.day.closed  { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.1); }
+.day.closed .day-tx { opacity: .75; }
+.day.deliver { background: var(--orange); border-color: var(--orange); }
+.day.deliver .day-n, .day.deliver .day-tx { opacity: 1; }
+.day.off     { opacity: .28; }
+
+.sched-note {
+  margin-top: 1.6rem;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 14px;
+  padding: 1.2rem 1.7rem;
+  display: flex; gap: 1rem; align-items: flex-start;
+}
+.sn-icon {
+  flex-shrink: 0; width: 34px; height: 34px;
+  background: var(--orange); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .9rem; margin-top: 2px;
+}
+.sched-note p { font-size: .83rem; color: rgba(255,255,255,.58); line-height: 1.8; }
+.sched-note strong { color: var(--white); }
+
+/* =============================================
+   MENU
+   ============================================= */
+.menu-sec { background: var(--white); }
+
+.menu-tabs { display: flex; gap: .45rem; flex-wrap: wrap; margin-top: 2rem; }
+.tab {
+  padding: .44rem 1.15rem;
+  border-radius: 100px;
+  font-size: .83rem; font-weight: 500;
+  border: 1.5px solid var(--border);
+  background: transparent; color: var(--muted);
+  cursor: pointer; transition: all .2s;
+  font-family: 'Outfit', sans-serif;
+}
+.tab.on, .tab:hover { background: var(--orange); color: var(--white); border-color: var(--orange); }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.6rem;
+}
+
+.mc {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.mc:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 40px rgba(240,90,26,.09);
+  border-color: rgba(240,90,26,.2);
+}
+
+.mc-img {
+  height: 165px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4.2rem; position: relative;
+}
+.bg-eg  { background: linear-gradient(135deg, #FDE8C0, #F5C870); }
+.bg-of  { background: linear-gradient(135deg, #D8EDD8, #A8D0A8); }
+.bg-ba  { background: linear-gradient(135deg, #FAE0CC, #F0B080); }
+.bg-ef  { background: linear-gradient(135deg, #C8E8CC, #88C890); }
+.bg-af  { background: linear-gradient(135deg, #D0E8D0, #90C890); }
+.bg-og  { background: linear-gradient(135deg, #F8E0B0, #E8B860); }
+.bg-pe  { background: linear-gradient(135deg, #FFD0C0, #F09070); }
+.bg-to  { background: linear-gradient(135deg, #FFD0C8, #F08878); }
+
+.heat {
+  position: absolute; top: 10px; right: 10px;
+  background: rgba(255,255,255,.88);
+  padding: .2rem .6rem; border-radius: 100px;
+  font-size: .68rem; font-weight: 600;
+  color: var(--orange-dark);
+}
+.mc-body { padding: 1.15rem 1.35rem 1.4rem; }
+.mc-body h3 { font-size: 1.02rem; margin-bottom: .3rem; }
+.mc-body p  { font-size: .8rem; color: var(--muted); line-height: 1.65; font-weight: 300; margin-bottom: .85rem; }
+.mc-tags { display: flex; gap: .32rem; flex-wrap: wrap; margin-bottom: .85rem; }
+.tg { font-size: .66rem; font-weight: 600; padding: .18rem .58rem; border-radius: 100px; }
+.tg-p { background: #FEF0E8; color: var(--orange-dark); }
+.tg-r { background: #E8F0E8; color: #2D5A32; }
+.tg-s { background: #FFF0F0; color: #8C2020; }
+.mc-price {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: .85rem; border-top: 1px solid var(--border);
+}
+.pf { font-size: .72rem; color: var(--muted); }
+.pv { font-family: 'Fraunces', serif; font-size: 1.18rem; font-weight: 700; color: var(--orange); }
+
+/* =============================================
+   CUSTOMIZE + ORDER FORM
+   ============================================= */
+.custom-sec { background: var(--off); }
+
+.custom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-top: 3rem;
+  align-items: start;
+}
+
+.ci { margin-bottom: 2.2rem; }
+.ci h3 { font-size: .98rem; margin-bottom: .3rem; display: flex; align-items: center; gap: .4rem; }
+.ci p  { font-size: .82rem; color: var(--muted); margin-bottom: .85rem; font-weight: 300; line-height: 1.7; }
+
+.spice-row { display: flex; gap: .45rem; flex-wrap: wrap; }
+.sp-btn {
+  display: flex; flex-direction: column; align-items: center; gap: .28rem;
+  padding: .65rem .85rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--white); cursor: pointer;
+  transition: all .2s; min-width: 62px;
+  font-family: 'Outfit', sans-serif;
+}
+.sp-btn:hover, .sp-btn.on { border-color: var(--orange); background: var(--orange-pale); }
+.sp-em  { font-size: 1.2rem; }
+.sp-lbl { font-size: .65rem; font-weight: 600; color: var(--muted); }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: .38rem; }
+.chip {
+  padding: .38rem .82rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  font-size: .76rem; font-weight: 500;
+  color: var(--muted); cursor: pointer;
+  transition: all .2s;
+  font-family: 'Outfit', sans-serif;
+}
+.chip:hover, .chip.on { border-color: var(--orange); color: var(--orange-dark); background: var(--orange-pale); }
+
+/* Order Form Card */
+.ocard {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem;
+  position: sticky;
+  top: 82px;
+}
+.open-pill {
+  display: inline-flex; align-items: center; gap: .42rem;
+  background: #E8F5E9; color: #2E7D32;
+  font-size: .76rem; font-weight: 600;
+  padding: .38rem 1rem; border-radius: 100px;
+  margin-bottom: 1.15rem;
+}
+.op-dot {
+  width: 6px; height: 6px; background: #43A047;
+  border-radius: 50%; animation: blink 2s ease-in-out infinite;
+}
+.ocard h3 { font-size: 1.15rem; margin-bottom: .22rem; }
+.ocard .sub { font-size: .8rem; color: var(--muted); margin-bottom: 1.4rem; font-weight: 300; }
+
+.ff { margin-bottom: .85rem; }
+.ff label {
+  display: block; font-size: .72rem; font-weight: 600;
+  color: var(--muted); margin-bottom: .3rem;
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.ff input, .ff select, .ff textarea {
+  width: 100%;
+  padding: .62rem .95rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--off);
+  font-family: 'Outfit', sans-serif;
+  font-size: .86rem;
+  color: var(--dark); outline: none;
+  transition: border-color .2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.ff input:focus, .ff select:focus, .ff textarea:focus { border-color: var(--orange); background: var(--white); }
+.ff textarea { resize: vertical; min-height: 70px; }
+
+.sub-btn {
+  width: 100%; padding: .88rem;
+  background: var(--orange); color: var(--white);
+  border: none; border-radius: 100px;
+  font-size: .9rem; font-weight: 600;
+  cursor: pointer; margin-top: .9rem;
+  font-family: 'Outfit', sans-serif;
+  transition: background .2s;
+  display: flex; align-items: center; justify-content: center; gap: .45rem;
+}
+.sub-btn:hover { background: var(--orange-dark); }
+.fn { font-size: .7rem; color: var(--muted); text-align: center; margin-top: .6rem; line-height: 1.6; }
+
+/* =============================================
+   PRICING
+   ============================================= */
+.pricing-sec { background: var(--orange-pale); }
+
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin-top: 3rem;
+}
+
+.pc {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem;
+  position: relative;
+  transition: transform .2s, box-shadow .2s;
+}
+.pc:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(240,90,26,.09); }
+.pc.feat { background: var(--orange); border-color: var(--orange); color: var(--white); }
+
+.feat-badge {
+  position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+  background: var(--dark); color: var(--white);
+  font-size: .66rem; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; padding: .28rem .95rem;
+  border-radius: 100px; white-space: nowrap;
+}
+.pc-lbl  { font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 600; opacity: .55; margin-bottom: .45rem; }
+.pc-big  { font-family: 'Fraunces', serif; font-size: 2.4rem; font-weight: 900; margin-bottom: .28rem; }
+.pc-desc { font-size: .8rem; opacity: .65; margin-bottom: 1.35rem; line-height: 1.65; }
+.pc-div  { height: 1px; background: rgba(255,255,255,.15); margin-bottom: .9rem; }
+.pc:not(.feat) .pc-div { background: var(--border); }
+.pf-line {
+  font-size: .8rem; line-height: 1.6; margin-bottom: .5rem;
+  display: flex; gap: .55rem; align-items: flex-start;
+}
+.pf-line::before { content: '✓'; color: var(--orange); font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+.pc.feat .pf-line::before { color: rgba(255,255,255,.8); }
+.pc.feat .pf-line { color: rgba(255,255,255,.88); }
+.pc-cta {
+  width: 100%; margin-top: 1.4rem;
+  background: var(--dark); color: var(--white);
+  border: none; border-radius: 100px;
+  padding: .82rem; font-family: 'Outfit', sans-serif;
+  font-size: .88rem; font-weight: 600;
+  cursor: pointer; transition: background .2s;
+}
+.pc-cta:hover { background: #2a1a0e; }
+.pc.feat .pc-cta { background: var(--white); color: var(--orange); }
+.pc.feat .pc-cta:hover { background: var(--orange-pale); }
+
+.pay-bar {
+  margin-top: 2.25rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.4rem 1.9rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 2rem; flex-wrap: wrap;
+}
+.pay-bar p { font-size: .83rem; color: var(--muted); max-width: 400px; line-height: 1.75; font-weight: 300; }
+.pay-bar strong { color: var(--dark); }
+.pay-chips { display: flex; gap: .55rem; flex-wrap: wrap; }
+.pay-chip  { background: var(--off); border: 1px solid var(--border); border-radius: 8px; padding: .28rem .82rem; font-size: .73rem; font-weight: 600; color: var(--muted); }
+
+/* =============================================
+   TRUST
+   ============================================= */
+.trust-sec { background: var(--white); }
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin-top: 3rem;
+}
+.tc {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.7rem;
+  transition: transform .25s, box-shadow .25s;
+}
+.tc:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(240,90,26,.06); }
+.tc-ic { font-size: 1.45rem; margin-bottom: .85rem; }
+.tc h3 { font-size: .97rem; margin-bottom: .38rem; }
+.tc p  { font-size: .8rem; color: var(--muted); line-height: 1.75; font-weight: 300; }
+
+/* =============================================
+   TESTIMONIALS
+   ============================================= */
+.testi { background: var(--dark2); }
+.testi .lbl  { color: var(--orange-lite); }
+.testi .sec-h { color: var(--white); }
+
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin-top: 3rem;
+}
+.tst {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 18px;
+  padding: 1.7rem;
+  color: var(--white);
+  transition: transform .25s;
+}
+.tst:hover { transform: translateY(-3px); }
+.tst-stars { color: #F5C842; letter-spacing: 1px; margin-bottom: .85rem; font-size: .85rem; }
+.tst-q { font-family: 'Fraunces', serif; font-style: italic; font-size: .88rem; line-height: 1.8; opacity: .78; margin-bottom: 1.2rem; }
+.tst-auth { display: flex; gap: .65rem; align-items: center; }
+.tst-av { width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .82rem; }
+.av-a { background: var(--orange); color: var(--white); }
+.av-b { background: #8B6914; color: var(--white); }
+.av-c { background: #3A6E45; color: var(--white); }
+.tst-name { font-size: .83rem; font-weight: 600; }
+.tst-role { font-size: .7rem; opacity: .42; margin-top: 1px; }
+
+/* =============================================
+   FAQ
+   ============================================= */
+.faq-sec { background: var(--off); }
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin-top: 3rem;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.faq-item {
+  padding: 1.55rem 1.8rem;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  background: var(--white);
+  transition: background .2s;
+}
+.faq-item:hover { background: var(--orange-pale); }
+.faq-item:nth-child(even) { border-right: none; }
+.faq-item:nth-last-child(-n+2) { border-bottom: none; }
+.faq-q { font-family: 'Fraunces', serif; font-size: .92rem; font-weight: 700; color: var(--dark); margin-bottom: .45rem; }
+.faq-a { font-size: .8rem; color: var(--muted); line-height: 1.75; font-weight: 300; }
+
+/* =============================================
+   CTA
+   ============================================= */
+.cta-sec {
+  background: var(--orange);
+  padding: var(--pad) clamp(1.25rem, 6vw, 5.5rem);
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-sec::before {
+  content: '🍲'; position: absolute;
+  top: -20px; left: -30px; font-size: 10rem; opacity: .06;
+  transform: rotate(-20deg); pointer-events: none;
+}
+.cta-sec::after {
+  content: '🍲'; position: absolute;
+  bottom: -20px; right: -30px; font-size: 10rem; opacity: .06;
+  transform: rotate(20deg); pointer-events: none;
+}
+.cta-sec h2 { font-size: clamp(2.1rem, 4.2vw, 3.6rem); font-weight: 900; color: var(--white); margin-bottom: .85rem; }
+.cta-sec h2 em { font-style: italic; }
+.cta-sec p  { font-size: .95rem; color: rgba(255,255,255,.76); max-width: 480px; margin: 0 auto 2rem; font-weight: 300; }
+.cta-btns { display: flex; gap: .9rem; justify-content: center; flex-wrap: wrap; }
+.btn-wh {
+  background: var(--white); color: var(--orange);
+  padding: .82rem 1.9rem; border-radius: 100px;
+  font-size: .9rem; font-weight: 600;
+  text-decoration: none; border: 2px solid var(--white);
+  transition: all .2s;
+}
+.btn-wh:hover { background: var(--orange-pale); }
+.btn-ow {
+  background: transparent; color: var(--white);
+  padding: .82rem 1.9rem; border-radius: 100px;
+  font-size: .9rem; font-weight: 500;
+  text-decoration: none; border: 2px solid rgba(255,255,255,.38);
+  transition: all .2s;
+}
+.btn-ow:hover { border-color: rgba(255,255,255,.75); }
+
+/* =============================================
+   FOOTER
+   ============================================= */
+footer {
+  background: var(--dark);
+  color: rgba(255,255,255,.48);
+  padding: 2.5rem clamp(1.25rem, 6vw, 5.5rem);
+  display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: 1.2rem;
+}
+.foot-logo { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 900; text-decoration: none; }
+.foot-logo .o { color: var(--orange); }
+.foot-logo .d { color: var(--white); }
+footer p { font-size: .78rem; }
+.foot-links { display: flex; gap: 1.4rem; }
+.foot-links a { color: rgba(255,255,255,.38); text-decoration: none; font-size: .8rem; transition: color .2s; }
+.foot-links a:hover { color: var(--orange); }
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes blink  { 0%,100%{opacity:1} 50%{opacity:.28} }
+@keyframes slowspin { to { transform: rotate(360deg); } }
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { min-height: 280px; }
+  .hero-card { margin: 2rem; width: calc(100% - 4rem); }
+  .how-grid  { grid-template-columns: 1fr; }
+  .custom-grid { grid-template-columns: 1fr; }
+  .price-grid  { grid-template-columns: 1fr; }
+  .trust-grid  { grid-template-columns: 1fr; }
+  .testi-grid  { grid-template-columns: 1fr; }
+  .faq-grid    { grid-template-columns: 1fr; }
+  .faq-item    { border-right: none; }
+  .faq-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); }
+  .faq-item:last-child { border-bottom: none; }
+  .week { grid-template-columns: repeat(4, 1fr); }
+  .nav-links { display: none; }
+  .pay-bar   { flex-direction: column; gap: 1rem; }
+}
+
+@media (max-width: 600px) {
+  .week { grid-template-columns: repeat(4, 1fr); }
+  .hero-stats { gap: 1.5rem; }
+  .cta-btns { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<nav id="main-nav">
+  <a href="#" class="logo"><span class="o">Soup</span><span class="d">Culture</span></a>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#order" class="nav-btn">Order Now</a>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge"><span class="bdot"></span>Taking orders — Mon to Wed</div>
+    <h1>Authentic soups,<br><em>crafted for you.</em></h1>
+    <p class="hero-sub">Nigeria's richest flavours — prepared fresh every Thursday and delivered straight to your hostel every Friday. Starting from &#8358;15,000.</p>
+    <div class="hero-actions">
+      <a href="#order" class="btn-pr">Place Your Order</a>
+      <a href="#menu" class="btn-ol">Browse the Menu</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>&#8358;15k</strong><span>Orders from</span></div>
+      <div class="stat"><strong>Friday</strong><span>Weekly delivery</span></div>
+      <div class="stat"><strong>Custom</strong><span>Spice &amp; protein</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bg-emoji">&#127858;</div>
+    <div class="hero-card">
+      <div class="hc-row"><span class="hc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>4.9 &middot; 100+ reviews</span></div>
+      <p class="hc-lbl">This Week's Special</p>
+      <p class="hc-name">Egusi &amp; Assorted Meat</p>
+      <p class="hc-desc">Slow-cooked with crayfish, iru, and fresh tomatoes. Pairs perfectly with any swallow.</p>
+      <div class="hc-tags">
+        <span class="hc-tag">&#127798;&#127798; Medium</span>
+        <span class="hc-tag">&#129385; Assorted</span>
+        <span class="hc-tag">&#128666; Friday Delivery</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HOW IT WORKS ==================== -->
+<section class="how" id="how">
+  <p class="lbl rv">The Process</p>
+  <h2 class="sec-h rv d1">From order to your door<br>in 6 simple steps</h2>
+  <p class="sec-p rv d2">A clean weekly cycle so your soup is always fresh, always on time — every Friday.</p>
+  <div class="how-grid">
+    <div class="how-card rv d1">
+      <div class="how-n">01</div>
+      <div class="how-icon">&#128203;</div>
+      <h3>Fill the Order Form</h3>
+      <p>Open Monday to Wednesday. Select your soup, protein, spice level, and flag any allergies. Orders close at 20 slots or end of Wednesday — whichever comes first.</p>
+      <span class="how-pill">&#128197; Open Mon &ndash; Wed</span>
+    </div>
+    <div class="how-card rv d2">
+      <div class="how-n">02</div>
+      <div class="how-icon">&#128172;</div>
+      <h3>Receive Your Price</h3>
+      <p>We send you a personalised price via WhatsApp within 24 hours based on your exact choices — soup type, protein, and add-ons.</p>
+      <span class="how-pill">&#9889; Within 24hrs</span>
+    </div>
+    <div class="how-card rv d3">
+      <div class="how-n">03</div>
+      <div class="how-icon">&#128274;</div>
+      <h3>Pay in Full</h3>
+      <p>Full payment is required upfront to confirm your order. No deposit, no balance on delivery. Pay via Paystack or bank transfer — your slot is secured only after full payment.</p>
+      <span class="how-pill">&#128274; Full payment upfront</span>
+    </div>
+    <div class="how-card rv d4">
+      <div class="how-n">04</div>
+      <div class="how-icon">&#127859;</div>
+      <h3>Orders Close Thursday</h3>
+      <p>Thursday is the final cut-off. No new orders are accepted. The kitchen confirms all orders and prepares everything fresh for Friday delivery.</p>
+      <span class="how-pill">&#128683; Orders closed Thu</span>
+    </div>
+    <div class="how-card rv d5">
+      <div class="how-n">05</div>
+      <div class="how-icon">&#128666;</div>
+      <h3>Delivered on Friday</h3>
+      <p>Your sealed, branded bowl arrives at your hostel or campus drop point every Friday. Hot, fresh, and exactly as ordered.</p>
+      <span class="how-pill">&#128666; Friday Delivery</span>
+    </div>
+    <div class="how-card rv d6">
+      <div class="how-n">06</div>
+      <div class="how-icon">&#127873;</div>
+      <h3>Earn Loyalty Rewards</h3>
+      <p>Get weekly newsletters, early access, and &#8358;500 off your next order for every confirmed referral who pays in full. No limit on referrals.</p>
+      <span class="how-pill">&#127873; &#8358;500 per referral</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SCHEDULE ==================== -->
+<section class="schedule" id="schedule">
+  <p class="lbl rv">Order Calendar</p>
+  <h2 class="sec-h rv d1">Your weekly order window</h2>
+  <p class="sec-p rv d2">Orders open Monday, close Wednesday (or at 20 orders), cut-off Thursday, delivery Friday.</p>
+  <div class="week">
+    <div class="day open rv d1">
+      <p class="day-n">Mon</p>
+      <p class="day-ic">&#128203;</p>
+      <p class="day-tx">Orders Open</p>
+    </div>
+    <div class="day open rv d2">
+      <p class="day-n">Tue</p>
+      <p class="day-ic">&#9997;&#65039;</p>
+      <p class="day-tx">Accepting Orders</p>
+    </div>
+    <div class="day open rv d3">
+      <p class="day-n">Wed</p>
+      <p class="day-ic">&#9203;</p>
+      <p class="day-tx">Last Chance</p>
+    </div>
+    <div class="day closed rv d4">
+      <p class="day-n">Thu</p>
+      <p class="day-ic">&#128683;</p>
+      <p class="day-tx">Orders Closed</p>
+    </div>
+    <div class="day deliver rv d5">
+      <p class="day-n">Fri</p>
+      <p class="day-ic">&#128666;</p>
+      <p class="day-tx">Delivery Day</p>
+    </div>
+    <div class="day off rv d6">
+      <p class="day-n">Sat</p>
+      <p class="day-ic">&#128564;</p>
+      <p class="day-tx">Closed</p>
+    </div>
+    <div class="day off rv d6">
+      <p class="day-n">Sun</p>
+      <p class="day-ic">&#128564;</p>
+      <p class="day-tx">Closed</p>
+    </div>
+  </div>
+  <div class="sched-note rv">
+    <div class="sn-icon">&#9888;&#65039;</div>
+    <p>
+      <strong>Important:</strong> Orders close at <strong>20 slots</strong> or end of Wednesday — whichever comes first. Order on <strong>Monday or Tuesday</strong> to guarantee your spot.
+      <strong>Full payment is required upfront</strong> — no order is confirmed without it. Thursday is the hard cut-off. Late orders are queued for the following week.
+    </p>
+  </div>
+</section>
+
+<!-- ==================== MENU ==================== -->
+<section class="menu-sec" id="menu">
+  <p class="lbl rv">The Menu</p>
+  <h2 class="sec-h rv d1">Every soup, every story</h2>
+  <p class="sec-p rv d2">From the earthy depth of egusi to the sweet richness of banga — each bowl made fresh every week.</p>
+  <div class="menu-tabs rv d2">
+    <button class="tab on">All Soups</button>
+    <button class="tab">Vegetable</button>
+    <button class="tab">Palm Oil</button>
+    <button class="tab">Light Soups</button>
+    <button class="tab">Stews</button>
+  </div>
+  <div class="menu-grid">
+    <div class="mc rv d1">
+      <div class="mc-img bg-eg">&#129371;<span class="heat">&#127798;&#127798; Medium</span></div>
+      <div class="mc-body">
+        <h3>Egusi Soup</h3>
+        <p>Ground melon seeds simmered in palm oil with crayfish, assorted proteins, and bitter leaf or spinach. Rich and deeply satisfying.</p>
+        <div class="mc-tags">
+          <span class="tg tg-s">&#11088; Most Popular</span>
+          <span class="tg tg-r">&#127757; Pan-Nigerian</span>
+          <span class="tg tg-p">Assorted</span>
+        </div>
+        <div class="mc-price"><span class="pf">From</span><span class="pv">&#8358;18,000</span></div>
+      </div>
+    </div>
+    <div class="mc rv d2">
+      <div class="mc-img bg-of">&#129382;<span class="heat">&#127798; Mild</span></div>
+      <div class="mc-body">
+        <h3>Ofe Onugbu (Bitter Leaf)</h3>
+        <p>Igbo classic with a distinctive bittersweet balance. Cocoyam-thickened with palm oil, crayfish, stockfish, and fresh bitter leaf.</p>
+        <div class="mc-tags">
+          <span class="tg tg-r">&#127757; Igbo Origin</span>
+          <span class="tg tg-p">Ozu / Beef</span>
+        </div>
+        <div class="mc-price"><span class="pf">From</span><span class="pv">&#8358;20,000</span></div>
+      </div>
+    </div>
+    <div class="mc rv d3">
+      <div class="mc-img bg-ba">&#127796;<span class="heat">&#127798;&#127798; Medium</span></div>
+      <div class="mc-body">
+        <h3>Banga Soup (Ofe Akwu)</h3>
+        <p>Velvety palm fruit extract, fragrant with oburunbebe, atama leaves, and dried fish. Sweet, aromatic, utterly unique.</p>
+        <div class="mc-tags">
+          <span class="tg tg-r">&#127757; Delta / Igbo</span>
+          <span class="tg tg-p">Catfish / Beef</span>
+        </div>
+        <div class="mc-price"><span class="pf">From</span><span class="pv">&#8358;22,000</span></div>
+      </div>
+    </div>
+    <div class="mc rv d4">
+      <div class="mc-img bg-ef">&#129367;<span class="heat">&#127798;&#127798;&#127798; Hot</span></div>
+      <div class="mc-body">
+        <h3>Efo Riro</h3>
+        <p>Yoruba stewed spinach in a rich pepper and palm oil base with locust beans, assorted meats, and smoked fish.</p>
+        <div class="mc-tags">
+          <span class="tg tg-r">&#127757; Yoruba Origin</span>
+          <span class="tg tg-p">Assorted / Ponmo</span>
+        </div>
+        <div class="mc-price"><span class="pf">From</span><span class="pv">&#8358;17,000</span></div>
+      </div>
+    </div>
+    <div class="mc rv d1">
+      <div class="mc-img bg-af">&#127807;<span class="heat">&#127798;&#127798; Medium</span></div>
+      <div class="mc-body">
+        <h3>Afang Soup</h3>
+        <p>Wild afang (okazi) leaves with water leaves, palm oil, crayfish, and premium seafood and meats. A Cross River delicacy.</p>
+        <div class="mc-tags">
+          <span class="tg tg-r">&#127757; Efik / Cross River</span>
+          <span class="tg tg-p">Periwinkle</span>
+        </div>
+        <div class="mc-price"><span class="pf">From</span><span class="pv">&#8358;22,000</span></div>
+      </div>
+    </div>
+    <div class="mc rv d2">
+      <div class="mc-img bg-og">&#129371;<span class="heat">&#127798;&#127798; Medium</span></div>
+      <div class="mc-body">
+        <h3>Ogbono Soup</h3>
+        <p>The iconic draw soup from ground wild mango seeds. Thick, nutty, hearty — pairs perfectly with any swallow.</p>
+        <div class="mc-tags">
+          <span class="tg tg-s">&#11088; Student Fave</span>
+          <span class="tg tg-r">&#127757; Pan-Nigerian</span>
+          <span class="tg tg-p">Beef / Assorted</span>
+        </div>
+        <div class="mc-price"><span class="pf">From</span><span class="pv">&#8358;16,000</span></div>
+      </div>
+    </div>
+    <div class="mc rv d3">
+      <div class="mc-img bg-pe">&#127798;<span class="heat">&#127798;&#127798;&#127798;&#127798; Extra Hot</span></div>
+      <div class="mc-body">
+        <h3>Pepper Soup</h3>
+        <p>A thin, intensely aromatic broth with a distinct pepper soup spice blend. Bold, warming, and deeply satisfying.</p>
+        <div class="mc-tags">
+          <span class="tg tg-r">&#127757; Pan-Nigerian</span>
+          <span class="tg tg-p">Catfish / Goat / Chicken</span>
+        </div>
+        <div class="mc-price"><span class="pf">From</span><span class="pv">&#8358;15,000</span></div>
+      </div>
+    </div>
+    <div class="mc rv d4">
+      <div class="mc-img bg-to">&#127813;<span class="heat">&#127798; Mild-Medium</span></div>
+      <div class="mc-body">
+        <h3>Rich Tomato Stew</h3>
+        <p>The everyday essential — perfectly blended tomato and pepper base, slow-cooked with your protein of choice.</p>
+        <div class="mc-tags">
+          <span class="tg tg-s">&#11088; Most Ordered</span>
+          <span class="tg tg-p">Chicken / Beef / Fish</span>
+        </div>
+        <div class="mc-price"><span class="pf">From</span><span class="pv">&#8358;15,000</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CUSTOMIZE + ORDER FORM ==================== -->
+<section class="custom-sec" id="customize">
+  <p class="lbl rv">Made Your Way</p>
+  <h2 class="sec-h rv d1">Every bowl, personalised</h2>
+  <p class="sec-p rv d2">Dietary needs, allergies, and spice preferences accommodated at no extra charge — just tell us on the form.</p>
+  <div class="custom-grid">
+    <div>
+      <div class="ci rv d1">
+        <h3>&#127798; Spice Level</h3>
+        <p>We calibrate heat to your preference — from no pepper to skull-and-crossbones hot.</p>
+        <div class="spice-row">
+          <button class="sp-btn"><span class="sp-em">&#128522;</span><span class="sp-lbl">No Spice</span></button>
+          <button class="sp-btn"><span class="sp-em">&#127807;</span><span class="sp-lbl">Mild</span></button>
+          <button class="sp-btn on"><span class="sp-em">&#127798;</span><span class="sp-lbl">Medium</span></button>
+          <button class="sp-btn"><span class="sp-em">&#128293;</span><span class="sp-lbl">Hot</span></button>
+          <button class="sp-btn"><span class="sp-em">&#128128;</span><span class="sp-lbl">Extra Hot</span></button>
+        </div>
+      </div>
+      <div class="ci rv d2">
+        <h3>&#9888;&#65039; Allergies &amp; Dietary Flags</h3>
+        <p>Select all that apply — we take cross-contamination seriously.</p>
+        <div class="chip-row">
+          <button class="chip">&#129424; Shellfish</button>
+          <button class="chip">&#128031; Fish</button>
+          <button class="chip">&#127806; Gluten</button>
+          <button class="chip">&#129953; Dairy</button>
+          <button class="chip">&#129749; Onion</button>
+          <button class="chip">&#129752; Iru / Locust Beans</button>
+          <button class="chip">&#129426; Crayfish</button>
+          <button class="chip">&#129372; Peanuts</button>
+          <button class="chip">&#128683; None</button>
+        </div>
+      </div>
+      <div class="ci rv d3">
+        <h3>&#129385; Protein Choice</h3>
+        <p>Single type or mixed — we price accordingly and confirm before you pay.</p>
+        <div class="chip-row">
+          <button class="chip">&#129385; Beef</button>
+          <button class="chip">&#128020; Chicken</button>
+          <button class="chip">&#128016; Goat Meat</button>
+          <button class="chip">&#128031; Catfish</button>
+          <button class="chip">&#128032; Dried Fish</button>
+          <button class="chip on">&#129393; Assorted</button>
+          <button class="chip">Ponmo</button>
+          <button class="chip">&#127754; Periwinkle</button>
+          <button class="chip">&#129367; No Meat</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDER FORM -->
+    <div id="order">
+      <div class="ocard rv d2">
+        <div class="open-pill"><span class="op-dot"></span>Orders open this week</div>
+        <h3>Place Your Weekly Order</h3>
+        <p class="sub">Fills up fast — order Mon or Tue to secure your Friday slot.</p>
+        <div class="ff">
+          <label>Your Name</label>
+          <input type="text" placeholder="e.g. Adaeze Okonkwo">
+        </div>
+        <div class="ff">
+          <label>WhatsApp Number</label>
+          <input type="tel" placeholder="e.g. 08012345678">
+        </div>
+        <div class="ff">
+          <label>Email Address</label>
+          <input type="email" placeholder="for receipts and updates">
+        </div>
+        <div class="ff">
+          <label>Choose Your Soup</label>
+          <select>
+            <option>Egusi Soup — &#8358;18,000</option>
+            <option>Ofe Onugbu (Bitter Leaf) — &#8358;20,000</option>
+            <option>Banga Soup — &#8358;22,000</option>
+            <option>Efo Riro — &#8358;17,000</option>
+            <option>Afang Soup — &#8358;22,000</option>
+            <option>Ogbono Soup — &#8358;16,000</option>
+            <option>Pepper Soup — &#8358;15,000</option>
+            <option>Rich Tomato Stew — &#8358;15,000</option>
+          </select>
+        </div>
+        <div class="ff">
+          <label>Protein Preference</label>
+          <select>
+            <option>Assorted (Mixed)</option>
+            <option>Beef Only</option>
+            <option>Chicken</option>
+            <option>Goat Meat</option>
+            <option>Catfish</option>
+            <option>Dried Fish</option>
+            <option>Periwinkle</option>
+            <option>No Meat (Vegetarian)</option>
+          </select>
+        </div>
+        <div class="ff">
+          <label>Spice Level</label>
+          <select>
+            <option>No Spice</option>
+            <option>Mild</option>
+            <option selected>Medium (Default)</option>
+            <option>Hot</option>
+            <option>Extra Hot</option>
+          </select>
+        </div>
+        <div class="ff">
+          <label>Allergies or Special Requests</label>
+          <textarea placeholder="e.g. No crayfish, no onions, extra greens..."></textarea>
+        </div>
+        <div class="ff">
+          <label>Delivery Location / Hostel</label>
+          <input type="text" placeholder="e.g. Block C Female Hostel, Room 204">
+        </div>
+        <button class="sub-btn" id="sub-btn">Submit Order &#8594;</button>
+        <p class="fn">You'll receive your price via WhatsApp within 24hrs.<br>Full payment required upfront to confirm your Friday slot.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PRICING ==================== -->
+<section class="pricing-sec" id="pricing">
+  <p class="lbl rv">Pricing</p>
+  <h2 class="sec-h rv d1">Affordable, always</h2>
+  <p class="sec-p rv d2">Prices are personalised to your exact selection. Full payment required upfront after your WhatsApp quote — no deposit, no balance on delivery.</p>
+  <div class="price-grid">
+    <div class="pc rv d1">
+      <p class="pc-lbl">Light Order</p>
+      <p class="pc-big">&#8358;15k<span style="font-size:1.1rem;opacity:.55">+</span></p>
+      <p class="pc-desc">Personal serving, single protein type.</p>
+      <div class="pc-div"></div>
+      <p class="pf-line">Single soup of choice</p>
+      <p class="pf-line">One protein type</p>
+      <p class="pf-line">Custom spice level</p>
+      <p class="pf-line">Friday delivery</p>
+      <p class="pf-line">Allergen flagging included</p>
+      <button class="pc-cta">Get Started</button>
+    </div>
+    <div class="pc feat rv d2">
+      <div class="feat-badge">&#11088; Most Popular</div>
+      <p class="pc-lbl">Standard Order</p>
+      <p class="pc-big">&#8358;30k&ndash;50k</p>
+      <p class="pc-desc">Assorted proteins, larger generous portion.</p>
+      <div class="pc-div"></div>
+      <p class="pf-line">Any signature soup</p>
+      <p class="pf-line">Assorted protein mix</p>
+      <p class="pf-line">Larger portion size</p>
+      <p class="pf-line">Priority in weekly queue</p>
+      <p class="pf-line">Loyalty points earned</p>
+      <button class="pc-cta">Order This Week</button>
+    </div>
+    <div class="pc rv d3">
+      <p class="pc-lbl">Group / Bulk Order</p>
+      <p class="pc-big">Custom</p>
+      <p class="pc-desc">Multiple soups for groups or associations.</p>
+      <div class="pc-div"></div>
+      <p class="pf-line">Multiple soup types</p>
+      <p class="pf-line">Flexible quantities</p>
+      <p class="pf-line">Association / dept deals</p>
+      <p class="pf-line">Bulk delivery coordination</p>
+      <p class="pf-line">&#8358;500 referral credit per person</p>
+      <button class="pc-cta">WhatsApp Us</button>
+    </div>
+  </div>
+  <div class="pay-bar rv">
+    <p><strong>Payment structure:</strong> Full payment required upfront after WhatsApp price quote. No deposit. No balance on delivery. Your slot is confirmed only after payment is received.</p>
+    <div class="pay-chips">
+      <span class="pay-chip">Paystack</span>
+      <span class="pay-chip">Flutterwave</span>
+      <span class="pay-chip">Bank Transfer</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TRUST ==================== -->
+<section class="trust-sec" id="trust">
+  <p class="lbl rv">Why Us</p>
+  <h2 class="sec-h rv d1">Made with care,<br>delivered with confidence</h2>
+  <div class="trust-grid">
+    <div class="tc rv d1">
+      <div class="tc-ic">&#129532;</div>
+      <h3>Hygiene You Can See</h3>
+      <p>Weekly cooking videos on Instagram and TikTok — you'll see exactly how your food is prepared. Clean kitchen, fresh ingredients, every week.</p>
+    </div>
+    <div class="tc rv d2">
+      <div class="tc-ic">&#128230;</div>
+      <h3>Sealed, Branded Packaging</h3>
+      <p>Your order arrives in leak-proof, tamper-evident SoupCulture containers — clearly labelled with your name and order details.</p>
+    </div>
+    <div class="tc rv d3">
+      <div class="tc-ic">&#128274;</div>
+      <h3>Secure Full Payments</h3>
+      <p>Payments processed via Paystack and Flutterwave. Full amount collected upfront — no awkward balance conversations at the door.</p>
+    </div>
+    <div class="tc rv d4">
+      <div class="tc-ic">&#128666;</div>
+      <h3>Friday Delivery Guaranteed</h3>
+      <p>Hostel delivery every Friday without exception. That's the promise — and we've never missed it.</p>
+    </div>
+    <div class="tc rv d5">
+      <div class="tc-ic">&#127919;</div>
+      <h3>Always Personalised</h3>
+      <p>Your price reflects your exact choices. No hidden fees, no surprises — what Treasure quotes on WhatsApp is exactly what you pay.</p>
+    </div>
+    <div class="tc rv d6">
+      <div class="tc-ic">&#127873;</div>
+      <h3>Loyalty &amp; Referrals</h3>
+      <p>&#8358;500 off your next order for every confirmed, fully-paid referral. No limit — share the love, keep saving.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TESTIMONIALS ==================== -->
+<section class="testi" id="testimonials">
+  <p class="lbl rv">What Students Say</p>
+  <h2 class="sec-h rv d1">Real reviews.<br>Real Friday deliveries.</h2>
+  <div class="testi-grid">
+    <div class="tst rv d1">
+      <p class="tst-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+      <p class="tst-q">"Ordered egusi on a Tuesday, arrived Friday hot and fresh. Portion was generous, tasted exactly like home. My roommates were so jealous."</p>
+      <div class="tst-auth">
+        <div class="tst-av av-a">CU</div>
+        <div><p class="tst-name">Chidinma U.</p><p class="tst-role">200L Engineering, Unilag</p></div>
+      </div>
+    </div>
+    <div class="tst rv d2">
+      <p class="tst-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+      <p class="tst-q">"Told them I'm allergic to shellfish and don't eat beef. They accommodated everything. Banga with catfish was absolutely perfect. I order every week."</p>
+      <div class="tst-auth">
+        <div class="tst-av av-b">AO</div>
+        <div><p class="tst-name">Afolabi O.</p><p class="tst-role">300L Law, Unilag</p></div>
+      </div>
+    </div>
+    <div class="tst rv d3">
+      <p class="tst-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+      <p class="tst-q">"WhatsApp communication was great, full payment was simple, and the ogbono arrived hot and fresh on Friday. Now I tell everyone in my faculty."</p>
+      <div class="tst-auth">
+        <div class="tst-av av-c">NN</div>
+        <div><p class="tst-name">Ngozi N.</p><p class="tst-role">100L Medicine, Unilag</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section class="faq-sec" id="faq">
+  <p class="lbl rv">FAQs</p>
+  <h2 class="sec-h rv d1">Questions answered</h2>
+  <div class="faq-grid">
+    <div class="faq-item rv d1">
+      <p class="faq-q">When does the order form close?</p>
+      <p class="faq-a">Orders are open Monday to Wednesday, but close as soon as 20 orders are received. Thursday is the final cut-off. Order on Monday or Tuesday to guarantee your slot.</p>
+    </div>
+    <div class="faq-item rv d2">
+      <p class="faq-q">How and when do I pay?</p>
+      <p class="faq-a">After receiving your personalised price via WhatsApp, you pay in full upfront via Paystack, Flutterwave, or bank transfer. No deposit — full payment confirms your Friday slot.</p>
+    </div>
+    <div class="faq-item rv d3">
+      <p class="faq-q">Can I specify allergies or dietary restrictions?</p>
+      <p class="faq-a">Absolutely. The order form has a dedicated field. We accommodate shellfish, crayfish, iru, beef, onions, gluten, and dairy restrictions — at no extra charge.</p>
+    </div>
+    <div class="faq-item rv d4">
+      <p class="faq-q">What if I miss the weekly window?</p>
+      <p class="faq-a">You'll be automatically queued for the following week. Subscribe to our newsletter to get Monday alerts so you never miss again.</p>
+    </div>
+    <div class="faq-item rv d1">
+      <p class="faq-q">Where exactly do you deliver?</p>
+      <p class="faq-a">Student hostels and campus drop points around Unilag — every Friday. Provide your hostel name, block, and room number on the order form.</p>
+    </div>
+    <div class="faq-item rv d2">
+      <p class="faq-q">Can I order for my roommates or association?</p>
+      <p class="faq-a">Yes. Group and bulk orders are available — contact Treasure directly on WhatsApp for bulk pricing for study groups, associations, or hostel blocks.</p>
+    </div>
+    <div class="faq-item rv d3">
+      <p class="faq-q">How does the referral program work?</p>
+      <p class="faq-a">Refer a friend who places and fully pays for an order and you earn &#8358;500 off your next order. There is no limit to how many referrals you can make.</p>
+    </div>
+    <div class="faq-item rv d4">
+      <p class="faq-q">Are portions enough for a full meal?</p>
+      <p class="faq-a">Yes. Every bowl pairs with a full serving of swallow, rice, or yam. For a bigger appetite, mention it in the special requests field and we will adjust accordingly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA ==================== -->
+<section class="cta-sec">
+  <h2 class="rv">Ready for a taste<br><em>of home?</em></h2>
+  <p class="rv d1">Order opens every Monday. Submit early to secure your Friday delivery before the 20 spots fill up.</p>
+  <div class="cta-btns rv d2">
+    <a href="#order" class="btn-wh">Place This Week's Order</a>
+    <a href="#menu" class="btn-ow">Browse the Full Menu</a>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <a href="#" class="foot-logo"><span class="o">Soup</span><span class="d">Culture</span></a>
+  <p>&#169; 2025 SoupCulture by Treasure. All rights reserved.</p>
+  <div class="foot-links">
+    <a href="#how">How It Works</a>
+    <a href="#menu">Menu</a>
+    <a href="#faq">FAQ</a>
+    <a href="#order">Order Now</a>
+  </div>
+</footer>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+  /* nav scroll shadow */
+  var nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 30) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  });
+
+  /* scroll reveal */
+  var rvEls = document.querySelectorAll('.rv');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  rvEls.forEach(function(el) { observer.observe(el); });
+
+  /* menu tabs */
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      tabs.forEach(function(t) { t.classList.remove('on'); });
+      tab.classList.add('on');
+    });
+  });
+
+  /* spice buttons */
+  var spBtns = document.querySelectorAll('.sp-btn');
+  spBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      spBtns.forEach(function(b) { b.classList.remove('on'); });
+      btn.classList.add('on');
+    });
+  });
+
+  /* chips toggle */
+  var chips = document.querySelectorAll('.chip');
+  chips.forEach(function(chip) {
+    chip.addEventListener('click', function() {
+      chip.classList.toggle('on');
+    });
+  });
+
+  /* order form submit */
+  var subBtn = document.getElementById('sub-btn');
+  subBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    subBtn.textContent = "Submitted! We'll WhatsApp you within 24hrs";
+    subBtn.style.background = '#2E7D32';
+    setTimeout(function() {
+      subBtn.textContent = 'Submit Order \u2192';
+      subBtn.style.background = '';
+    }, 3500);
+  });
+
+  /* pricing cta buttons */
+  var pcBtns = document.querySelectorAll('.pc-cta');
+  pcBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var orig = btn.textContent;
+      btn.textContent = 'On it!';
+      setTimeout(function() { btn.textContent = orig; }, 1800);
+    });
+  });
+</script>
+</body>
+</html>
